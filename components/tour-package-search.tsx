@@ -18,7 +18,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import { Spinner } from '@/components/ui/spinner'
 import { createClient } from '@/lib/supabase/client'
 
 interface Country {
@@ -43,31 +42,39 @@ export function TourPackageSearch() {
   const [packages, setPackages] = useState<TourPackage[]>([])
   const [filteredPackages, setFilteredPackages] = useState<TourPackage[]>([])
   const [open, setOpen] = useState(false)
-  const [selectedCountryName, setSelectedCountryName] = useState("")
+  const [selectedCountryId, setSelectedCountryId] = useState("")
   const [loading, setLoading] = useState(true)
   const [hasSearched, setHasSearched] = useState(false)
 
   useEffect(() => {
     async function initData() {
       const supabase = createClient()
-      const { data: countryData } = await supabase.from('countries').select('*').eq('is_active', true)
-      const { data: packageData } = await supabase.from('tour_packages').select('*').eq('is_active', true)
-      setCountries(countryData || [])
-      setPackages(packageData || [])
-      setLoading(false)
+      try {
+        const [{ data: countryData, error: countryError }, { data: packageData, error: packageError }] = await Promise.all([
+          supabase.from('countries').select('*').eq('is_active', true),
+          supabase.from('tour_packages').select('*').eq('is_active', true),
+        ])
+        if (countryError) console.error('Country fetch error:', countryError)
+        if (packageError) console.error('Package fetch error:', packageError)
+        setCountries(countryData || [])
+        setPackages(packageData || [])
+      } catch (error) {
+        console.error('Tour search data fetch error:', error)
+        setCountries([])
+        setPackages([])
+      } finally {
+        setLoading(false)
+      }
     }
     initData()
   }, [])
 
   const handleSearch = () => {
-    if (!selectedCountryName) return
-    const countryObj = countries.find(c => c.name === selectedCountryName)
-    const filtered = packages.filter(pkg => pkg.country_id === countryObj?.id)
+    if (!selectedCountryId) return
+    const filtered = packages.filter(pkg => pkg.country_id === selectedCountryId)
     setFilteredPackages(filtered)
     setHasSearched(true)
   }
-
-  if (loading) return <div className="flex justify-center py-20"><Spinner /></div>
 
   return (
     <div className="space-y-12">
@@ -81,7 +88,7 @@ export function TourPackageSearch() {
                 className="w-full justify-start text-lg h-14 hover:bg-transparent px-6 font-medium transition-colors hover:text-[#14A7A2] group"
               >
                 <MapPin className="mr-3 h-5 w-5 text-primary shrink-0" />
-                {selectedCountryName ? selectedCountryName : "Find your next adventure..."}
+                {countries.find(country => country.id === selectedCountryId)?.name || "Find your next adventure..."}
               </Button>
             </PopoverTrigger>
             <PopoverContent 
@@ -93,19 +100,21 @@ export function TourPackageSearch() {
               <Command>
                 <CommandInput placeholder="Search destination..." className="h-12" />
                 <CommandList className="max-h-72">
-                  <CommandEmpty>Sorry! Destination not found.</CommandEmpty>
+                  <CommandEmpty>{loading ? "Loading destinations..." : "Sorry! Destination not found."}</CommandEmpty>
                   <CommandGroup>
                     {countries.map((country) => (
                       <CommandItem
                         key={country.id}
                         value={country.name}
                         onSelect={(currentValue) => {
-                          setSelectedCountryName(currentValue === selectedCountryName ? "" : currentValue)
+                          const country = countries.find(item => item.name.toLowerCase() === currentValue.toLowerCase())
+                          setSelectedCountryId(country?.id === selectedCountryId ? "" : country?.id || "")
+                          setHasSearched(false)
                           setOpen(false)
                         }}
                         className="py-4 px-6 cursor-pointer"
                       >
-                        <Check className={cn("mr-2 h-4 w-4", selectedCountryName === country.name ? "opacity-100" : "opacity-0")} />
+                        <Check className={cn("mr-2 h-4 w-4", selectedCountryId === country.id ? "opacity-100" : "opacity-0")} />
                         {country.name}
                       </CommandItem>
                     ))}

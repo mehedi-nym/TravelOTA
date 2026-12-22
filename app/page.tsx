@@ -28,7 +28,7 @@ export default function Home() {
                   <TabsTrigger 
                     key={tab}
                     value={tab} 
-                    className="relative h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent bg-transparent px-2 md:px-4 font-bold text-sm md:text-base transition-all uppercase tracking-widest"
+                    className="relative h-full w-32 md:w-40 flex-none rounded-none border-b-2 border-transparent data-[state=active]:border-transparent data-[state=active]:border-b-primary data-[state=active]:bg-transparent bg-transparent px-2 md:px-4 font-bold text-sm md:text-base transition-all uppercase tracking-widest"
                   >
                     {tab === 'flight' && 'Flights'}
                     {tab === 'visa' && 'Visa'}

@@ -18,7 +18,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import { Spinner } from '@/components/ui/spinner'
 import { createClient } from '@/lib/supabase/client'
 
 // 1. Updated Interface to match the new 'visas' table schema
@@ -43,7 +42,7 @@ interface Country {
 export function VisaSearch() {
   const [countries, setCountries] = useState<Country[]>([])
   const [open, setOpen] = useState(false)
-  const [selectedCountry, setSelectedCountry] = useState("")
+  const [selectedCountryId, setSelectedCountryId] = useState("")
   const [searchResults, setSearchResults] = useState<Country[]>([])
   const [loading, setLoading] = useState(true)
   const [hasSearched, setHasSearched] = useState(false)
@@ -74,32 +73,7 @@ export function VisaSearch() {
 
     if (error) {
       console.error("Fetch error:", error)
-
-      const fallback = await supabase
-        .from('countries')
-        .select(`
-          id,
-          name,
-          code,
-          visas (
-            id,
-            name,
-            description,
-            processing_days,
-            fees,
-            is_active,
-            status_badge,
-            category
-          )
-        `)
-        .eq('is_active', true)
-
-      setCountries(
-        (fallback.data || []).map(c => ({
-          ...c,
-          visas: c.visas || []
-        }))
-      )
+      setCountries([])
     } else {
       setCountries(
         (data || []).map(c => ({
@@ -108,24 +82,21 @@ export function VisaSearch() {
         }))
       )
     }
-    console.log("COUNTRIES DATA:", data)
-    setLoading(false) 
+    setLoading(false)
   }
 
   fetchCountries()
 }, [])
 
   const handleSearch = () => {
-    if (!selectedCountry) return
+    if (!selectedCountryId) return
     setHasSearched(true)
-    const results = countries.filter(c => c.name.toLowerCase() === selectedCountry.toLowerCase())
+    const results = countries.filter(c => c.id === selectedCountryId)
     setSearchResults(results)
   }
 
   // 3. Updated mapping for flattened active visas
   const activeVisaCards = searchResults.flatMap(c => c.visas?.filter(v => v.is_active) || [])
-
-  if (loading) return <div className="flex justify-center py-20"><Spinner /></div>
 
   return (
     <div className="space-y-12">
@@ -140,26 +111,28 @@ export function VisaSearch() {
                 className="w-full justify-start text-lg h-14 hover:bg-transparent px-6 font-medium"
               >
                 <MapPin className="mr-3 h-5 w-5 text-[#14A7A2] shrink-0" />
-                {selectedCountry ? selectedCountry : "Select destination country..."}
+                {countries.find(country => country.id === selectedCountryId)?.name || "Select destination country..."}
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0 rounded-2xl overflow-hidden border-none shadow-xl" align="start">
               <Command>
                 <CommandInput placeholder="Search countries..." className="h-12" />
                 <CommandList>
-                  <CommandEmpty>No results found.</CommandEmpty>
+                  <CommandEmpty>{loading ? "Loading destinations..." : "No results found."}</CommandEmpty>
                   <CommandGroup>
                     {countries.map((country) => (
                       <CommandItem
                         key={country.id}
                         value={country.name}
                         onSelect={(currentValue) => {
-                          setSelectedCountry(currentValue === selectedCountry ? "" : currentValue)
+                          const country = countries.find(item => item.name.toLowerCase() === currentValue.toLowerCase())
+                          setSelectedCountryId(country?.id === selectedCountryId ? "" : country?.id || "")
+                          setHasSearched(false)
                           setOpen(false)
                         }}
                         className="py-4 px-6 cursor-pointer"
                       >
-                        <Check className={cn("mr-2 h-4 w-4", selectedCountry === country.name ? "opacity-100" : "opacity-0")} />
+                        <Check className={cn("mr-2 h-4 w-4", selectedCountryId === country.id ? "opacity-100" : "opacity-0")} />
                         {country.name}
                       </CommandItem>
                     ))}
@@ -188,7 +161,7 @@ export function VisaSearch() {
             Sorry, No Visas Available
           </h3>
           <p className="text-slate-500 font-medium max-w-xs mx-auto">
-            We currently don't have active visa plans for {selectedCountry}. Please try searching for a different destination.
+            We currently don't have active visa plans for {countries.find(country => country.id === selectedCountryId)?.name}. Please try searching for a different destination.
           </p>
         </div>
       ) : (
