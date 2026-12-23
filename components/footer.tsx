@@ -1,7 +1,5 @@
-'use client'
-
 import Link from 'next/link'
-import { Facebook, Twitter, Instagram, Youtube, Mail, MapPin, Phone, ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Compass, Mail } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 
@@ -9,112 +7,52 @@ export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="relative mt-32 bg-white dark:bg-slate-950 border-t border-slate-100 dark:border-slate-900">
-      {/* 1. Floating Newsletter Box */}
-      <div className="max-w-7xl mx-auto px-4 -mt-24 relative z-40">
-        <div className="bg-black dark:bg-slate-900 rounded-[2.5rem] p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl">
-          <div className="max-w-md">
-            <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
-              Join the adventure.
-            </h3>
-            <p className="text-slate-400 text-sm md:text-base">
-              Get exclusive visa updates and curated tour packages delivered to your inbox weekly.
-            </p>
+    <footer className="mt-24 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+      <div className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
+        <div className="grid gap-12 rounded-3xl bg-slate-950 p-7 text-white sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div className="max-w-xl">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-teal-300">Travel smarter</p>
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Useful travel updates, occasionally.</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-300">Get destination ideas and service updates from TravelOTA.</p>
           </div>
-          <div className="flex w-full md:w-auto gap-2 bg-white/5 p-2 rounded-2xl border border-white/10">
-            <Input 
-              placeholder="Your email" 
-              className="bg-transparent border-none text-white focus-visible:ring-0 placeholder:text-slate-500 w-full md:w-64"
-            />
-            <Button className="bg-white text-black hover:bg-slate-200 rounded-xl px-6 font-bold">
-              Subscribe
-            </Button>
+          <div className="flex w-full gap-2 rounded-2xl border border-white/10 bg-white/5 p-2 lg:w-[420px]">
+            <Input type="email" aria-label="Email address" placeholder="Your email address" className="h-11 min-w-0 border-0 bg-transparent text-white placeholder:text-slate-400 focus-visible:ring-1 focus-visible:ring-teal-300" />
+            <Button className="h-11 shrink-0 rounded-xl bg-teal-500 px-5 font-bold text-white hover:bg-teal-400">Subscribe</Button>
           </div>
         </div>
-      </div>
 
-      {/* 2. Main Footer Content */}
-      <div className="max-w-7xl mx-auto px-4 pt-24 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
-          
-          {/* Brand Identity */}
-          <div className="md:col-span-5 space-y-6">
-            <Link href="/" className="text-2xl font-black tracking-tighter">
-              TRAVEL<span className="text-primary">OTA.</span>
+        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="sm:col-span-2">
+            <Link href="/" className="inline-flex items-center gap-2.5" aria-label="TravelOTA home">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground"><Compass size={21} strokeWidth={2.5} /></span>
+              <span className="text-xl font-extrabold tracking-tight">Travel<span className="text-primary">OTA</span></span>
             </Link>
-            <p className="text-muted-foreground text-sm leading-relaxed max-w-sm">
-              We're redefining the travel experience by simplifying complex visa processes and curating authentic global adventures. Minimalist design for maximum exploration.
-            </p>
-            <div className="flex gap-4">
-              {[Facebook, Twitter, Instagram, Youtube].map((Icon, i) => (
-                <Link 
-                  key={i} 
-                  href="#" 
-                  className="h-10 w-10 flex items-center justify-center rounded-full bg-slate-50 dark:bg-slate-900 text-muted-foreground hover:bg-primary hover:text-white transition-all"
-                >
-                  <Icon size={18} />
-                </Link>
-              ))}
-            </div>
+            <p className="mt-4 max-w-sm text-sm leading-6 text-slate-500 dark:text-slate-400">Plan the details of your trip in one place, from visa support to thoughtfully selected tours.</p>
           </div>
 
-          {/* Navigation Links */}
-          <div className="md:col-span-2 space-y-4">
-            <h4 className="font-bold text-sm uppercase tracking-widest text-slate-400">Services</h4>
-            <ul className="space-y-3">
-              {['Visa Search', 'Tour Packages', 'Flight Booking', 'Travel Insurance'].map((item) => (
-                <li key={item}>
-                  <Link href="#" className="text-sm font-medium hover:text-primary transition-colors flex items-center group">
-                    {item} <ArrowUpRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity ml-1" />
-                  </Link>
-                </li>
-              ))}
+          <div>
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-slate-400">Explore</h3>
+            <ul className="space-y-3 text-sm font-medium text-slate-600 dark:text-slate-300">
+              <li><Link href="/#services" className="transition-colors hover:text-primary">Flight services</Link></li>
+              <li><Link href="/#services" className="transition-colors hover:text-primary">Visa services</Link></li>
+              <li><Link href="/#services" className="transition-colors hover:text-primary">Tour packages</Link></li>
             </ul>
           </div>
 
-          <div className="md:col-span-2 space-y-4">
-            <h4 className="font-bold text-sm uppercase tracking-widest text-slate-400">Company</h4>
-            <ul className="space-y-3">
-              {['About Us', 'Our Partners', 'Careers', 'Contact'].map((item) => (
-                <li key={item}>
-                  <Link href="#" className="text-sm font-medium hover:text-primary transition-colors">
-                    {item}
-                  </Link>
-                </li>
-              ))}
+          <div>
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-slate-400">Your account</h3>
+            <ul className="space-y-3 text-sm font-medium text-slate-600 dark:text-slate-300">
+              <li><Link href="/auth/login" className="transition-colors hover:text-primary">Log in</Link></li>
+              <li><Link href="/auth/sign-up" className="transition-colors hover:text-primary">Create an account</Link></li>
+              <li><Link href="/dashboard/applications" className="transition-colors hover:text-primary">My applications</Link></li>
+              <li><a href="mailto:support@travelota.com" className="inline-flex items-center gap-2 transition-colors hover:text-primary"><Mail size={14} /> Contact support</a></li>
             </ul>
-          </div>
-
-          {/* Contact Details */}
-          <div className="md:col-span-3 space-y-4">
-            <h4 className="font-bold text-sm uppercase tracking-widest text-slate-400">Contact</h4>
-            <div className="space-y-4 text-sm font-medium">
-              <div className="flex gap-3">
-                <MapPin size={18} className="text-primary shrink-0" />
-                <span>123 Global Way, <br /> Travel Hub, NY 10001</span>
-              </div>
-              <div className="flex gap-3">
-                <Phone size={18} className="text-primary shrink-0" />
-                <span>+1 (555) 000-1234</span>
-              </div>
-              <div className="flex gap-3">
-                <Mail size={18} className="text-primary shrink-0" />
-                <span>support@travelota.com</span>
-              </div>
-            </div>
           </div>
         </div>
 
-        {/* 3. Bottom Bar */}
-        <div className="mt-20 pt-8 border-t border-slate-100 dark:border-slate-900 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-muted-foreground">
-            © {currentYear} TravelGPT. All rights reserved. Built for modern explorers.
-          </p>
-          <div className="flex gap-8 text-xs font-bold uppercase tracking-tighter text-muted-foreground">
-            <Link href="#" className="hover:text-primary">Privacy Policy</Link>
-            <Link href="#" className="hover:text-primary">Terms of Service</Link>
-            <Link href="#" className="hover:text-primary">Cookie Settings</Link>
-          </div>
+        <div className="flex flex-col gap-3 border-t border-slate-200 py-6 text-xs text-slate-500 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {currentYear} TravelOTA. All rights reserved.</p>
+          <Link href="/#services" className="inline-flex items-center gap-1 font-semibold transition-colors hover:text-primary">Start planning <ArrowUpRight size={14} /></Link>
         </div>
       </div>
     </footer>

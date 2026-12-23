@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
+import { Compass } from 'lucide-react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,7 +13,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { Spinner } from '@/components/ui/spinner'
 
 interface User {
   id: string
@@ -62,20 +62,28 @@ export function Navigation() {
     : user?.email?.split('@')[0]
 
   return (
-    <nav className="bg-white dark:bg-slate-900 border-b border-border sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <Link href="/" className="text-2xl font-black tracking-tighter">
-              TRAVEL<span className="text-primary">OTA.</span>
-            </Link>
+    <nav className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/95 backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/95">
+      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <Link href="/" className="group flex items-center gap-2.5" aria-label="TravelOTA home">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm transition-transform group-hover:-rotate-6">
+              <Compass size={21} strokeWidth={2.5} />
+            </span>
+            <span className="text-xl font-extrabold tracking-tight text-slate-950 dark:text-white">Travel<span className="text-primary">OTA</span></span>
+          </Link>
 
-          <div className="flex items-center gap-4">
+          <div className="hidden items-center gap-8 md:flex">
+            <Link href="/#services" className="text-sm font-semibold text-slate-600 transition-colors hover:text-primary dark:text-slate-300">Flights</Link>
+            <Link href="/#services" className="text-sm font-semibold text-slate-600 transition-colors hover:text-primary dark:text-slate-300">Visa services</Link>
+            <Link href="/#services" className="text-sm font-semibold text-slate-600 transition-colors hover:text-primary dark:text-slate-300">Tour packages</Link>
+          </div>
+
+          <div className="flex items-center gap-2 sm:gap-3">
             {loading ? (
-              <Spinner className="h-5 w-5" />
+              <div className="h-9 w-9" aria-hidden="true" />
             ) : user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="outline" className="gap-2">
+                  <Button variant="outline" className="h-10 gap-2 rounded-xl border-slate-200 px-4 font-semibold dark:border-slate-700">
                     {displayName}
                   </Button>
                 </DropdownMenuTrigger>
@@ -97,16 +105,15 @@ export function Navigation() {
               </DropdownMenu>
             ) : (
               <div className="flex items-center gap-2">
-                <Link href="/auth/login">
-                  <Button variant="outline">Login</Button>
+                <Link href="/auth/login" className="hidden sm:block">
+                  <Button variant="ghost" className="h-10 rounded-xl px-4 font-semibold">Log in</Button>
                 </Link>
                 <Link href="/auth/sign-up">
-                  <Button className="bg-primary hover:bg-primary/90">Sign Up</Button>
+                  <Button className="h-10 rounded-xl px-5 font-bold shadow-sm">Get started</Button>
                 </Link>
               </div>
             )}
           </div>
-        </div>
       </div>
     </nav>
   )

@@ -6,29 +6,30 @@ import { HeroSection } from '@/components/hero-section'
 import { FlightSearch } from '@/components/flight-search'
 import { VisaSearch } from '@/components/visa-search'
 import { TourPackageSearch } from '@/components/tour-package-search'
+import { TravelDiscovery } from '@/components/travel-discovery'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState('visa')
 
   return (
-    <main className="flex flex-col min-h-screen bg-[#fafafa] dark:bg-black overflow-x-hidden">
+    <main className="flex min-h-screen flex-col overflow-x-hidden bg-slate-50 dark:bg-slate-950">
       {/* 1. Hero Section */}
       <HeroSection />
       
       {/* 2. Main Search Area - Floating over Hero */}
-      <div className="max-w-7xl mx-auto w-full px-4 -mt-32 relative z-30">
-        <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl border border-white/20 shadow-2xl rounded-[40px] overflow-hidden">
+      <div id="services" className="relative z-30 mx-auto -mt-24 w-full max-w-7xl scroll-mt-24 px-4 sm:-mt-28 sm:px-6 lg:px-8">
+        <div className="overflow-hidden rounded-3xl border border-white/80 bg-white shadow-[0_24px_80px_-32px_rgba(15,23,42,0.28)] dark:border-slate-800 dark:bg-slate-900 sm:rounded-[2rem]">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             
             {/* Navigation Header */}
             <div className="flex justify-center border-b border-slate-100 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50">
-              <TabsList className="bg-transparent h-20 gap-8 md:gap-12">
+              <TabsList className="grid h-[68px] w-full max-w-md grid-cols-3 gap-1 bg-transparent px-2 sm:h-[76px] sm:gap-2 sm:px-3">
                 {['flight', 'visa', 'tour'].map((tab) => (
                   <TabsTrigger 
                     key={tab}
                     value={tab} 
-                    className="relative h-full w-32 md:w-40 flex-none rounded-none border-b-2 border-transparent data-[state=active]:border-transparent data-[state=active]:border-b-primary data-[state=active]:bg-transparent bg-transparent px-2 md:px-4 font-bold text-sm md:text-base transition-all uppercase tracking-widest"
+                    className="relative h-full min-w-0 rounded-none border-b-2 border-transparent px-1 text-xs font-bold uppercase tracking-[0.08em] transition-all data-[state=active]:border-transparent data-[state=active]:border-b-primary data-[state=active]:bg-transparent sm:px-2 sm:text-sm sm:tracking-[0.16em]"
                   >
                     {tab === 'flight' && 'Flights'}
                     {tab === 'visa' && 'Visa'}
@@ -42,7 +43,7 @@ export default function Home() {
             <motion.div 
               layout 
               transition={{ type: "spring", duration: 0.6, bounce: 0 }}
-              className="p-6 md:p-12"
+              className="p-4 sm:p-8 lg:p-10"
             >
               <AnimatePresence mode="wait">
                 <motion.div
@@ -71,24 +72,24 @@ export default function Home() {
       </div>
 
       {/* 3. Modern Bento Grid Features - Separated from Search Area */}
-      <section className="py-32 px-4 relative z-10">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+      <section className="relative z-10 px-4 pb-20 pt-24 sm:px-6 sm:pt-32 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 flex flex-col gap-6 md:mb-12 md:flex-row md:items-end md:justify-between">
             <div className="max-w-xl text-left">
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-6 leading-tight">
-                Travel planning, <br />
-                <span className="text-primary/60">reimagined.</span>
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-primary">A smoother way to go</p>
+              <h2 className="mb-4 text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl">
+                One trip. <span className="text-slate-400">Fewer things to figure out.</span>
               </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                We've stripped away the complexity to give you the fastest route to your next destination.
+              <p className="text-base leading-7 text-muted-foreground sm:text-lg">
+                Get the essentials in place, then spend your energy looking forward to the journey.
               </p>
             </div>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {/* Feature Cards */}
-            <div className="md:col-span-2 p-10 bg-white dark:bg-slate-900 rounded-[32px] border border-slate-100 dark:border-slate-800 flex flex-col justify-between min-h-[320px] hover:shadow-xl transition-all group">
-              <div className="text-5xl group-hover:scale-110 transition-transform origin-left">🚀</div>
+            <div className="group flex min-h-[280px] flex-col justify-between rounded-3xl border border-slate-200 bg-white p-7 transition-shadow hover:shadow-xl dark:border-slate-800 dark:bg-slate-900 sm:p-9 md:col-span-2">
+              <div className="text-4xl transition-transform group-hover:scale-110">✈️</div>
               <div>
                 <h3 className="text-2xl font-bold mb-2">Fast-track Processing</h3>
                 <p className="text-muted-foreground max-w-sm">
@@ -97,7 +98,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="p-10 bg-primary text-primary-foreground rounded-[32px] flex flex-col justify-between min-h-[320px] hover:scale-[1.02] transition-transform">
+            <div className="flex min-h-[280px] flex-col justify-between rounded-3xl bg-primary p-7 text-primary-foreground transition-transform hover:scale-[1.01] sm:p-9">
               <div className="text-5xl">🌍</div>
               <div>
                 <h3 className="text-2xl font-bold mb-2">Global</h3>
@@ -105,7 +106,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="p-10 bg-slate-100 dark:bg-slate-800 rounded-[32px] flex flex-col justify-between min-h-[320px] hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            <div className="flex min-h-[280px] flex-col justify-between rounded-3xl bg-slate-100 p-7 transition-colors hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 sm:p-9">
               <div className="text-5xl">💎</div>
               <div>
                 <h3 className="text-2xl font-bold mb-2">24/7 Support</h3>
@@ -113,7 +114,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="md:col-span-2 p-10 bg-white dark:bg-slate-900 rounded-[32px] border border-slate-100 dark:border-slate-800 flex items-center justify-between hover:shadow-xl transition-all group">
+            <div className="group flex items-center justify-between rounded-3xl border border-slate-200 bg-white p-7 transition-shadow hover:shadow-xl dark:border-slate-800 dark:bg-slate-900 sm:p-9 md:col-span-2">
                <div className="max-w-md">
                   <h3 className="text-2xl font-bold mb-2">Curated Experiences</h3>
                   <p className="text-muted-foreground">Hand-picked tour packages that focus on local authenticity over tourist traps.</p>
@@ -123,6 +124,10 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <TravelDiscovery onSelectService={(service) => {
+        setActiveTab(service)
+        document.getElementById('services')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }} />
     </main>
   )
 }

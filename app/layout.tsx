@@ -4,13 +4,12 @@ import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { LayoutWrapper } from '@/components/LayoutWrapper'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const geist = Geist({ subsets: ["latin"], variable: '--font-geist-sans' });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: '--font-geist-mono' });
 
 export const metadata: Metadata = {
-  title: 'TravelOTA - Simplified Visa & Tour Booking',
-  description: 'Your trusted travel companion for visa processing and tour packages',
-  generator: 'v0.app',
+  title: 'TravelOTA | Plan your next journey',
+  description: 'Find visa support, flights and thoughtfully selected tour packages with TravelOTA.',
   icons: {
     icon: [
       {
@@ -37,7 +36,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="font-sans antialiased">
+      <body className={`${geist.variable} ${geistMono.variable} font-sans antialiased`}>
         <LayoutWrapper>
           {children}
         </LayoutWrapper>

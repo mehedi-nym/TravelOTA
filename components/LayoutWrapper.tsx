@@ -11,7 +11,8 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   // includes login, sign-up, and the dashboard area
   const hideLayout = 
     pathname.startsWith('/auth') || 
-    pathname === '/login' // add specific ones if needed
+    pathname.startsWith('/dashboard') ||
+    pathname === '/login'
 
   if (hideLayout) {
     return <>{children}</>

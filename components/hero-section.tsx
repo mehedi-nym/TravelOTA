@@ -12,7 +12,7 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section className="relative w-full h-96 bg-slate-900 text-white overflow-hidden">
+    <section className="relative h-[440px] w-full overflow-hidden bg-slate-950 text-white sm:h-[500px]">
       {/* 1. The Video Layer */}
       <video
         ref={videoRef}
@@ -20,7 +20,7 @@ export function HeroSection() {
         loop
         muted
         playsInline
-        className="absolute inset-0 w-full h-full object-cover z-0 opacity-60" // Lower opacity helps text pop
+        className="absolute inset-0 z-0 h-full w-full object-cover opacity-50"
       >
         <source src="https://ejjlqsybirqpwrliaute.supabase.co/storage/v1/object/public/resource/cover_vid.mp4" type="video/mp4" />
       </video> 
@@ -33,21 +33,22 @@ export function HeroSection() {
 /> */}
 
       {/* 2. Gradient Overlay (Ensures text is readable regardless of video brightness) */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/60 z-10" />
+      <div className="absolute inset-0 z-10 bg-gradient-to-r from-slate-950/85 via-slate-950/55 to-slate-950/20" />
+      <div className="absolute inset-0 z-10 bg-gradient-to-b from-slate-950/20 via-transparent to-slate-950/40" />
 
       {/* Decorative elements (Your original blurs) */}
-      <div className="absolute inset-0 opacity-20 z-20">
-        <div className="absolute top-20 right-20 w-96 h-96 bg-primary rounded-full mix-blend-overlay filter blur-3xl"></div>
-        <div className="absolute bottom-20 left-20 w-96 h-96 bg-accent rounded-full mix-blend-overlay filter blur-3xl"></div>
-      </div>
-
-      <div className="relative z-30 h-full flex flex-col items-center justify-center text-center px-4">
-        <h1 className="text-4xl sm:text-5xl font-bold mb-4 text-balance drop-shadow-lg">
-          Explore the World with Confidence
-        </h1>
-        <p className="text-lg sm:text-xl max-w-2xl mb-8 text-balance drop-shadow-md">
-          Your one-stop solution for hassle-free travel planning.
-        </p>
+      <div className="relative z-30 mx-auto flex h-full max-w-7xl items-center px-5 sm:px-8 lg:px-12">
+        <div className="max-w-2xl pb-10 text-left sm:pb-12">
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-teal-100 backdrop-blur-sm">
+            Thoughtful travel starts here
+          </p>
+          <h1 className="mb-5 max-w-2xl text-balance text-4xl font-bold leading-[1.08] tracking-tight drop-shadow-lg sm:text-5xl lg:text-6xl">
+            See more of the world. <span className="text-teal-300">We’ll help with the details.</span>
+          </h1>
+          <p className="max-w-xl text-base leading-7 text-slate-100 sm:text-lg">
+            Find visa support and local experiences for a trip that feels easier from the very first step.
+          </p>
+        </div>
       </div>
     </section>
   )

@@ -41,21 +41,25 @@ export default function SignUpPage() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#fafafa] dark:bg-black font-sans selection:bg-[#14A7A2]/30">
+    <div className="min-h-screen w-full bg-slate-50 font-sans selection:bg-[#14A7A2]/30 dark:bg-slate-950">
 
-      <div className="max-w-[1200px] mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center pt-10 pb-20">
+      <div className="mx-auto max-w-[1200px] px-6 pt-8 pb-20">
+        <nav className="mb-12">
+          <Link href="/" className="text-xl font-extrabold tracking-tight">Travel<span className="text-primary">OTA</span></Link>
+        </nav>
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         
         {/* Left Side: Branding (Mirrors Landing Hero Text) */}
         <div className="space-y-6">
           <div className="inline-block px-4 py-1.5 bg-[#14A7A2]/10 border border-[#14A7A2]/20 rounded-full">
-            <span className="text-[#14A7A2] text-[10px] font-black uppercase tracking-[0.2em]">Join the Elite</span>
+            <span className="text-[#14A7A2] text-[10px] font-black uppercase tracking-[0.2em]">Create your account</span>
           </div>
-          <h1 className="text-6xl md:text-7xl font-black tracking-tighter leading-[0.9] text-slate-900 dark:text-white uppercase italic">
+          <h1 className="text-5xl font-bold tracking-tight leading-[1.05] text-slate-900 dark:text-white sm:text-6xl">
             Your journey <br />
-            begins <span className="text-[#14A7A2]">here.</span>
+            begins <span className="text-primary">here.</span>
           </h1>
           <p className="text-slate-500 text-lg font-medium max-w-md">
-            Unlock AI-powered visa assistance and curated world tours in one seamless account.
+            Keep your visa applications and tour bookings together in one place.
           </p>
         </div>
 
@@ -118,7 +122,7 @@ export default function SignUpPage() {
               >
                 {isLoading ? <Loader2 className="animate-spin" /> : (
                   <span className="flex items-center gap-2">
-                    Initialize Account <ArrowRight size={18} />
+                    Create account <ArrowRight size={18} />
                   </span>
                 )}
               </Button>
@@ -126,13 +130,14 @@ export default function SignUpPage() {
 
             <div className="mt-8 text-center">
               <p className="text-sm font-medium text-slate-500">
-                Already part of the manifest?{' '}
+                Already have an account?{' '}
                 <Link href="/auth/login" className="text-[#14A7A2] font-black hover:underline">
                   Sign In
                 </Link>
               </p>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>

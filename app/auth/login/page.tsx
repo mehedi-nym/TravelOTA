@@ -37,11 +37,11 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#fafafa] dark:bg-black font-sans selection:bg-[#14A7A2]/30">
+    <div className="min-h-screen w-full bg-slate-50 font-sans selection:bg-[#14A7A2]/30 dark:bg-slate-950">
       {/* 1. Header (Mirrors Landing Page Nav) */}
       <nav className="p-8">
-        <Link href="/" className="text-xl font-black tracking-tighter">
-          TRAVEL<span className="text-[#14A7A2]">GPT.</span>
+        <Link href="/" className="text-xl font-extrabold tracking-tight">
+          Travel<span className="text-primary">OTA</span>
         </Link>
       </nav>
 
@@ -50,11 +50,11 @@ export default function LoginPage() {
         {/* Left Side: Branding (Mirrors Landing Hero Text) */}
         <div className="space-y-6">
           <div className="inline-block px-4 py-1.5 bg-[#14A7A2]/10 border border-[#14A7A2]/20 rounded-full">
-            <span className="text-[#14A7A2] text-[10px] font-black uppercase tracking-[0.2em]">Welcome Back</span>
+            <span className="text-[#14A7A2] text-[10px] font-black uppercase tracking-[0.2em]">Welcome back</span>
           </div>
-          <h1 className="text-6xl md:text-7xl font-black tracking-tighter leading-[0.9] text-slate-900 dark:text-white uppercase italic">
-            Access your <br />
-            Global <span className="text-[#14A7A2]">Portal.</span>
+          <h1 className="text-5xl font-bold tracking-tight leading-[1.05] text-slate-900 dark:text-white sm:text-6xl">
+            Your travel, <br />
+            all in one <span className="text-primary">place.</span>
           </h1>
           <p className="text-slate-500 text-lg font-medium max-w-md">
             Enter your credentials to manage your visas, bookings, and AI-curated travel itineraries.
@@ -71,7 +71,7 @@ export default function LoginPage() {
             
             <form onSubmit={handleLogin} className="space-y-6">
               <div className="space-y-2">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-4">Identification (Email)</Label>
+                <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-4">Email address</Label>
                 <div className="relative">
                   <Mail className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                   <Input
@@ -87,8 +87,7 @@ export default function LoginPage() {
 
               <div className="space-y-2">
                 <div className="flex justify-between px-4">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Security Key</Label>
-                  <Link href="#" className="text-[10px] font-black text-[#14A7A2] uppercase tracking-widest hover:underline">Forgot?</Link>
+                  <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Password</Label>
                 </div>
                 <div className="relative">
                   <Lock className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
@@ -116,7 +115,7 @@ export default function LoginPage() {
               >
                 {isLoading ? <Loader2 className="animate-spin w-5 h-5" /> : (
                   <span className="flex items-center gap-2">
-                    Enter Dashboard <ArrowRight size={18} />
+                    Log in <ArrowRight size={18} />
                   </span>
                 )}
               </Button>
@@ -126,7 +125,7 @@ export default function LoginPage() {
               <p className="text-sm font-medium text-slate-500">
                 New to the platform?{' '}
                 <Link href="/auth/sign-up" className="text-[#14A7A2] font-black hover:underline">
-                  Join the Manifest
+                  Create an account
                 </Link>
               </p>
             </div>
@@ -136,7 +135,7 @@ export default function LoginPage() {
 
       <footer className="fixed bottom-8 w-full text-center pointer-events-none">
          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.3em] opacity-50">
-          TravelGPT Systems — Secure Access Point
+          TravelOTA — Your travel account
         </p>
       </footer>
     </div>

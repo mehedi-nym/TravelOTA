@@ -6,7 +6,10 @@ import { MailCheck, ArrowLeft, Inbox } from 'lucide-react'
 
 export default function SignUpSuccessPage() {
   return (
-    <div className="min-h-screen w-full bg-[#fafafa] dark:bg-black font-sans flex items-center justify-center p-6">
+    <div className="flex min-h-screen w-full items-center justify-center bg-slate-50 p-6 font-sans dark:bg-slate-950">
+      <Link href="/" className="absolute left-6 top-7 text-xl font-extrabold tracking-tight sm:left-10">
+        Travel<span className="text-primary">OTA</span>
+      </Link>
       {/* Background Decorative Element - Matching Landing Page */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1000px] h-[400px] bg-[#14A7A2]/5 blur-[120px] rounded-full pointer-events-none" />
 
@@ -24,9 +27,8 @@ export default function SignUpSuccessPage() {
           <div className="inline-block px-4 py-1.5 bg-[#14A7A2]/10 border border-[#14A7A2]/20 rounded-full mb-2">
             <span className="text-[#14A7A2] text-[10px] font-black uppercase tracking-[0.2em]">Registration Received</span>
           </div>
-          <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-none text-slate-900 dark:text-white uppercase italic">
-            Check your <br />
-            <span className="text-[#14A7A2]">Manifest.</span>
+          <h1 className="text-4xl font-bold tracking-tight leading-tight text-slate-900 dark:text-white sm:text-5xl">
+            Check your <span className="text-[#14A7A2]">email.</span>
           </h1>
           <p className="text-slate-500 text-lg font-medium max-w-[320px] mx-auto leading-tight">
             We've sent a verification link to your inbox. Please confirm to activate your dashboard.
@@ -57,7 +59,7 @@ export default function SignUpSuccessPage() {
 
         {/* Footer info */}
         <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.3em]">
-          TravelOTA Protocol - Verified Access Only
+          TravelOTA — Your travel account
         </p>
       </div>
     </div>
