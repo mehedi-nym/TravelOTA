@@ -88,7 +88,9 @@ export function TourPackageSearch() {
                 className="w-full justify-start text-lg h-14 hover:bg-transparent px-6 font-medium transition-colors hover:text-[#14A7A2] group"
               >
                 <MapPin className="mr-3 h-5 w-5 text-primary shrink-0" />
-                {countries.find(country => country.id === selectedCountryId)?.name || "Find your next adventure..."}
+                <span className={selectedCountryId ? "" : "transition-colors group-hover:text-[#14A7A2]"}>
+                  {countries.find(country => country.id === selectedCountryId)?.name || "Find your next adventure..."}
+                </span>
               </Button>
             </PopoverTrigger>
             <PopoverContent 

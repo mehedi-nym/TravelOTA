@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Check, MapPin, Clock, ArrowRight, ShieldCheck, Zap, SearchX } from 'lucide-react'
+import { Check, MapPin, Clock, ArrowRight, ShieldCheck, Zap, SearchX, Globe2 } from 'lucide-react'
 import { cn } from "@/lib/utils"
 import Link from 'next/link'
 import { Button } from "@/components/ui/button"
@@ -36,6 +36,7 @@ interface Country {
   id: string
   name: string
   code: string
+  flag_url: string | null
   visas: Visa[] // Changed relation name from visa_types
 }
 
@@ -58,6 +59,7 @@ export function VisaSearch() {
         id,
         name,
         code,
+        flag_url,
         visas (
           id,
           name,
@@ -108,10 +110,14 @@ export function VisaSearch() {
               <Button
                 variant="ghost"
                 role="combobox"
-                className="w-full justify-start text-lg h-14 hover:bg-transparent px-6 font-medium"
+                className="group w-full justify-start text-lg h-14 hover:bg-transparent px-6 font-medium"
               >
-                <MapPin className="mr-3 h-5 w-5 text-[#14A7A2] shrink-0" />
-                {countries.find(country => country.id === selectedCountryId)?.name || "Select destination country..."}
+                {countries.find(country => country.id === selectedCountryId)?.flag_url ? (
+                  <img src={countries.find(country => country.id === selectedCountryId)!.flag_url!} alt="" className="mr-3 h-5 w-7 shrink-0 rounded-sm object-cover" />
+                ) : <MapPin className="mr-3 h-5 w-5 text-[#14A7A2] shrink-0" />}
+                <span className={selectedCountryId ? "" : "transition-colors group-hover:text-[#14A7A2]"}>
+                  {countries.find(country => country.id === selectedCountryId)?.name || "Select destination country..."}
+                </span>
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0 rounded-2xl overflow-hidden border-none shadow-xl" align="start">
@@ -124,16 +130,18 @@ export function VisaSearch() {
                       <CommandItem
                         key={country.id}
                         value={country.name}
-                        onSelect={(currentValue) => {
-                          const country = countries.find(item => item.name.toLowerCase() === currentValue.toLowerCase())
-                          setSelectedCountryId(country?.id === selectedCountryId ? "" : country?.id || "")
+                        onSelect={() => {
+                          setSelectedCountryId(country.id)
                           setHasSearched(false)
                           setOpen(false)
                         }}
                         className="py-4 px-6 cursor-pointer"
                       >
-                        <Check className={cn("mr-2 h-4 w-4", selectedCountryId === country.id ? "opacity-100" : "opacity-0")} />
+                        {country.flag_url ? (
+                          <img src={country.flag_url} alt="" className="mr-3 h-5 w-7 shrink-0 rounded-sm object-cover" />
+                        ) : <Globe2 className="mr-3 h-5 w-7 shrink-0 text-muted-foreground" />}
                         {country.name}
+                        <Check className={cn("ml-auto h-4 w-4", selectedCountryId === country.id ? "opacity-100" : "opacity-0")} />
                       </CommandItem>
                     ))}
                   </CommandGroup>
